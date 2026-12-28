@@ -43,12 +43,14 @@ Community measurements on `ampere-sm86` (`dense_f16` + int8 MXFP4 expert path, z
 
 ## Windows 11 Single RTX 3090 (24 GB, `sm_86`) — Community Runs
 
-Measured on `v0.11.0-ampere.2` (`3c7a824a83`), single RTX 3090 (350 W power cap, driver `610.88`, CUDA 13.3/13.0), i5-12600KF (AVX2), 128 GiB RAM, Windows 11 IoT LTSC (`basalt-bench -p 16384 -t conv,struct,prose --seed 1`):
+Measured on `v0.11.0-ampere.2` (`3c7a824a83`) and `v0.11.0-ampere.4` (`f81bbd5e3f`), single RTX 3090 (350 W power cap, driver `610.88`, CUDA 13.3/13.0), i5-12600KF (AVX2), 128 GiB RAM, Windows 11 IoT LTSC (`basalt-bench -p 16384 -t conv,struct,prose --seed 1`); full verification in [Discussion #139](https://github.com/dunkman/Basalt-Ampere/discussions/139):
 
 | Model / Pack | Loaded | 16K Prefill | `conv` Decode | `struct` Decode | `prose` Decode | Accept (`conv` / `struct` / `prose`) | Contributor |
 |---|---:|---:|---:|---:|---:|---:|---|
 | **Qwen3.8-Flash-Next 125B `NVFP4-DQ6_K`** *(`--kv int8 --spec 8 --ple-io direct`, 1M ctx)* | 78.4 GiB *(16.3 GiB VRAM + 57.5 GiB RAM + NVMe PLE)* | **2,817 t/s** | **76 t/s** | **126 t/s** | **77 t/s** | 67.9% / 98.1% / 65.7% | `@djaafer1975` (#133, #134) |
 | **Qwen4-35B-A3B abliterated `NVFP4`** *(`--kv int8 --ple-io ram --drafter mtp --spec 8 --vision dynamic`, 1M ctx)* | 47.5 GiB *(19.4 GiB VRAM, 100% resident)* | **8,235 t/s** | **226 t/s** | **430 t/s** | **211 t/s** | 68.1% / 94.5% / 59.2% | `@djaafer1975` (#134) |
+| **Qwen3.8-Flash-Next 125B `NVFP4-DQ6_K`** *(`--kv int8 --spec 8 --ple-io direct`, 1M ctx)* | 78.4 GiB *(16.3 GiB VRAM + 57.5 GiB RAM + NVMe PLE)* | **3,667 t/s (+30.2%)** | **76 t/s** | **134 t/s (+6.3%)** | **85 t/s (+10.4%)** | 67.4% / 97.8% / 67.5% | `@djaafer1975` (#133, #134, #139, `ampere.4`) |
+| **Qwen4-35B-A3B abliterated `NVFP4`** *(`--kv int8 --ple-io ram --drafter mtp --spec 8 --vision dynamic`, 1M ctx)* | 47.5 GiB *(19.4 GiB VRAM, 100% resident)* | **8,534–9,153 t/s** (warm; 7,688 cold) | **263 t/s** | **489 t/s** | **242 t/s** | 68.0% / 94.9% / 59.2% | `@djaafer1975` (#134, #139, `ampere.4`) |
 
 ## Submitting Your Ampere Run
 
